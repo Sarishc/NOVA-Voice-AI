@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+python-dotenv
+pydantic
+pydantic-settings
+openai
+google-api-python-client
+google-auth
+google-auth-oauthlib
+faster-whisper
+sounddevice
+scipy
+pyautogui
+pillow
+httpx
+pytest
