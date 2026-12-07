@@ -40,7 +40,7 @@ flowchart LR
   CLI -->|text| AG["/agent/query<br/>OpenAI function calling"]
   AG --> CAL["Google Calendar"]
   AG --> GM["Gmail (read)"]
-  AG --> OS["Allowlisted macOS actions"]
+  AG --> OS["Named macOS actions<br/>(URLs not yet validated)"]
   AG --> VIS["Screenshot → GPT-4o-mini"]
   AG -->|reply| TTS["macOS say"]
 ```
@@ -50,7 +50,7 @@ flowchart LR
 | Decision | Why | Trade-off |
 | :-- | :-- | :-- |
 | Local Whisper by default (`OFFLINE_MODE=true`) | Audio never leaves the machine | CPU transcription is slower than the API |
-| Allowlisted OS actions instead of free-form AppleScript | The model can open apps, but it cannot run arbitrary scripts | New actions need code |
+| A fixed set of named OS actions instead of free-form AppleScript | The model can open known apps, but it cannot run arbitrary scripts | New actions need code. The URL action passes its argument to macOS `open` without a scheme check, so it should be limited to http and https |
 | Small, typed tool set | Fewer tools mean more reliable tool selection | Narrower assistant |
 | `gpt-3.5-turbo` for the agent, `gpt-4o-mini` for vision | Cheap and fast for routing; vision only when asked | Older routing model |
 
